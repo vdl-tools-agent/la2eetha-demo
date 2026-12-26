@@ -1,0 +1,21 @@
+{
+  "name": "لقيتها (نسخة تجريبية)",
+  "short_name": "لقيتها",
+  "description": "نسخة تجريبية من منصة المفقودات والمعثورات — البيانات على الجهاز",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3F6FA",
+  "theme_color": "#0B2545",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

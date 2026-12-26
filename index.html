@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B2545">
+<title>لقيتها (نسخة تجريبية) — منصة المفقودات والمعثورات</title>
+<meta name="description" content="لقيتها: منصة جامعية للمفقودات والمعثورات داخل جامعة دمنهور.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="demo-banner">نسخة تجريبية — البيانات على الجهاز للتجربة فقط <span>· الحسابات والإعلانات بتتخزن في المتصفح ده، ومش بتظهر لحد تاني</span></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#" data-nav="browse">
+      <span class="brand-mark" aria-hidden="true">ل</span>
+      <span class="brand-text">
+        <strong>لقيتها</strong>
+        <small>ضاع منك شيء؟ يمكن حد يكون لَقاه!</small>
+      </span>
+    </a>
+    <nav class="topnav" id="topnav" hidden>
+      <button data-nav="browse" class="navbtn">تصفّح</button>
+      <button data-nav="post" class="navbtn">أضف إعلان</button>
+      <button data-nav="mine" class="navbtn">إعلاناتي</button>
+      <button data-nav="notifs" class="navbtn">الإشعارات <span class="badge" id="notifBadge" hidden>0</span></button>
+      <button id="signOutBtn" class="navbtn ghost">خروج</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===== AUTH ===== -->
+  <section id="view-auth" class="view">
+    <div class="auth-wrap">
+      <div class="auth-hero">
+        <h1>لقيتها</h1>
+        <p>منصة جامعية للمفقودات والمعثورات داخل جامعة دمنهور. سجّل المفقود أو المعثور عليه، وابحث بسهولة، وتأكد من صاحب الغرض قبل التسليم.</p>
+        <ul class="auth-points">
+          <li>بريد جامعي فقط، فكل الأعضاء من الجامعة</li>
+          <li>بيانات إثبات الملكية سرية — يشوفها ناشر الإعلان بس</li>
+          <li>صور الغرض مرفوعة على Cloudinary</li>
+        </ul>
+      </div>
+
+      <div class="auth-card">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-authtab="login" role="tab">تسجيل الدخول</button>
+          <button class="tab" data-authtab="signup" role="tab">حساب جديد</button>
+        </div>
+
+        <form id="loginForm" class="auth-form" autocomplete="on">
+          <label>البريد الجامعي
+            <input type="email" name="email" id="loginEmail" required placeholder="name@eng.dmu.edu.eg" dir="ltr" autocomplete="username">
+          </label>
+          <label>كلمة السر
+            <input type="password" name="password" id="loginPassword" required minlength="6" dir="ltr" autocomplete="current-password">
+          </label>
+          <button type="submit" class="btn primary block" id="loginBtn">دخول</button>
+          <button type="button" class="linklike" id="resetBtn">نسيت كلمة السر؟</button>
+          <p class="form-msg" id="loginMsg" hidden></p>
+        </form>
+
+        <form id="signupForm" class="auth-form" autocomplete="on" hidden>
+          <label>الاسم
+            <input type="text" name="name" id="signupName" required minlength="2" maxlength="60" placeholder="اسمك كما تحب أن يظهر">
+          </label>
+          <label>البريد الجامعي
+            <input type="email" name="email" id="signupEmail" required placeholder="name@eng.dmu.edu.eg" dir="ltr" autocomplete="username">
+          </label>
+          <p class="hint">مسموح بالبريد الجامعي فقط (@eng.dmu.edu.eg أو أي كلية تحت dmu.edu.eg).</p>
+          <label>كلمة السر
+            <input type="password" name="password" id="signupPassword" required minlength="6" dir="ltr" autocomplete="new-password">
+          </label>
+          <label>تأكيد كلمة السر
+            <input type="password" id="signupPassword2" required minlength="6" dir="ltr" autocomplete="new-password">
+          </label>
+          <button type="submit" class="btn primary block" id="signupBtn">إنشاء الحساب</button>
+          <p class="form-msg" id="signupMsg" hidden></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BROWSE ===== -->
+  <section id="view-browse" class="view" hidden>
+    <div class="page-head">
+      <div>
+        <h2>تصفّح الإعلانات</h2>
+        <p class="muted" id="browseCount"></p>
+      </div>
+      <button class="btn primary" data-nav="post">+ أضف إعلان</button>
+    </div>
+
+    <div class="filters">
+      <div class="segmented" id="typeFilter">
+        <button class="seg active" data-type="">الكل</button>
+        <button class="seg" data-type="lost">مفقود</button>
+        <button class="seg" data-type="found">معثور عليه</button>
+      </div>
+      <div class="filter-grid">
+        <label>بحث بالكلمة
+          <input type="search" id="fSearch" placeholder="اسم الغرض أو وصفه">
+        </label>
+        <label>التصنيف
+          <select id="fCategory">
+            <option value="">كل التصنيفات</option>
+          </select>
+        </label>
+        <label>المكان
+          <input type="text" id="fPlace" list="placesList" placeholder="مثال: مبنى الهندسة">
+        </label>
+        <label>من تاريخ
+          <input type="date" id="fFrom">
+        </label>
+        <label>إلى تاريخ
+          <input type="date" id="fTo">
+        </label>
+        <button type="button" class="btn ghost" id="clearFilters">مسح الفلاتر</button>
+      </div>
+    </div>
+
+    <div id="itemsGrid" class="grid"></div>
+    <div id="browseEmpty" class="empty" hidden>
+      <div class="empty-ico">🔍</div>
+      <h3>مفيش نتائج</h3>
+      <p>جرّب تغيّر الفلاتر، أو أضف إعلانك إنت.</p>
+    </div>
+  </section>
+
+  <!-- ===== POST ===== -->
+  <section id="view-post" class="view" hidden>
+    <div class="page-head">
+      <div>
+        <h2>أضف إعلان</h2>
+        <p class="muted">اكتب تفاصيل واضحة، وأي تفاصيل تثبت الملكية متكتبهاش هنا — خليها لطلب الاسترداد.</p>
+      </div>
+    </div>
+
+    <form id="postForm" class="card form-card">
+      <div class="segmented big" id="postType">
+        <button type="button" class="seg active" data-type="lost">فقدت شيئًا</button>
+        <button type="button" class="seg" data-type="found">عثرْت على شيء</button>
+      </div>
+
+      <div class="two">
+        <label>اسم الغرض
+          <input type="text" id="pTitle" required maxlength="100" placeholder="مثال: محفظة جلد بني">
+        </label>
+        <label>التصنيف
+          <select id="pCategory" required></select>
+        </label>
+      </div>
+
+      <label>الوصف
+        <textarea id="pDescription" rows="4" required maxlength="1500" placeholder="لون، علامات مميزة، أي تفاصيل تساعد غيرك يعرف الغرض من غير ما تكشف كل حاجة"></textarea>
+      </label>
+
+      <div class="two">
+        <label>المكان
+          <input type="text" id="pPlace" required list="placesList" placeholder="مثال: مبنى الهندسة — الدور الأول">
+        </label>
+        <label>التاريخ
+          <input type="date" id="pDate" required>
+        </label>
+      </div>
+
+      <label>صورة الغرض <span class="muted">(اختياري)</span>
+        <input type="file" id="pPhoto" accept="image/jpeg,image/png,image/webp,image/heic,image/heif">
+      </label>
+      <p class="hint">صور بس (JPG أو PNG أو WebP)، أقصى حجم 5 ميجا. الصورة بتتصغّر تلقائيًا قبل الرفع.</p>
+      <div id="photoPreview" class="photo-preview" hidden></div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn primary" id="postBtn">نشر الإعلان</button>
+        <button type="button" class="btn ghost" data-nav="browse">إلغاء</button>
+      </div>
+      <p class="form-msg" id="postMsg" hidden></p>
+    </form>
+  </section>
+
+  <!-- ===== ITEM DETAIL ===== -->
+  <section id="view-item" class="view" hidden>
+    <button class="linklike back" data-nav="browse">→ رجوع للتصفّح</button>
+    <div id="itemDetail"></div>
+  </section>
+
+  <!-- ===== MY ITEMS ===== -->
+  <section id="view-mine" class="view" hidden>
+    <div class="page-head">
+      <div>
+        <h2>إعلاناتي</h2>
+        <p class="muted" id="mineUser"></p>
+      </div>
+      <button class="btn primary" data-nav="post">+ أضف إعلان</button>
+    </div>
+    <div class="segmented big" id="mineTabs">
+      <button class="seg active" data-mine="posts">إعلاناتي</button>
+      <button class="seg" data-mine="claims">طلبات الاسترداد اللي بعتها</button>
+    </div>
+    <div id="mineList" class="grid"></div>
+    <div id="mineEmpty" class="empty" hidden>
+      <div class="empty-ico">📭</div>
+      <h3>لسه مفيش حاجة هنا</h3>
+    </div>
+  </section>
+
+  <!-- ===== NOTIFICATIONS ===== -->
+  <section id="view-notifs" class="view" hidden>
+    <div class="page-head">
+      <div>
+        <h2>الإشعارات</h2>
+        <p class="muted">طلبات استرداد على إعلاناتك، وردود على طلباتك، وإعلانات قد تطابق مفقودك.</p>
+      </div>
+    </div>
+    <div id="notifsList" class="notifs"></div>
+    <div id="notifsEmpty" class="empty" hidden>
+      <div class="empty-ico">🔔</div>
+      <h3>مفيش إشعارات جديدة</h3>
+    </div>
+  </section>
+
+</main>
+
+<nav class="bottomnav" id="bottomnav" hidden>
+  <button data-nav="browse" class="navbtn">تصفّح</button>
+  <button data-nav="post" class="navbtn">أضف</button>
+  <button data-nav="mine" class="navbtn">إعلاناتي</button>
+  <button data-nav="notifs" class="navbtn">الإشعارات<span class="dot" id="notifDot" hidden></span></button>
+</nav>
+
+<datalist id="placesList">
+  <option value="مبنى الهندسة"></option>
+  <option value="مبنى العلوم"></option>
+  <option value="المكتبة المركزية"></option>
+  <option value="الكافيتريا"></option>
+  <option value="بوابة الجامعة"></option>
+  <option value="المدرجات"></option>
+  <option value="المعمل"></option>
+  <option value="أمن الكلية"></option>
+</datalist>
+
+<div id="toast" class="toast" hidden></div>
+<div id="loader" class="loader" hidden><span></span></div>
+
+<script type="module" src="demo.js"></script>
+</body>
+</html>
