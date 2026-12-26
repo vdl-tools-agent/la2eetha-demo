@@ -32,7 +32,7 @@
       <button data-nav="post" class="navbtn">أضف إعلان</button>
       <button data-nav="mine" class="navbtn">إعلاناتي</button>
       <button data-nav="notifs" class="navbtn">الإشعارات <span class="badge" id="notifBadge" hidden>0</span></button>
-      <button id="signOutBtn" class="navbtn ghost">خروج</button>
+      <button class="navbtn ghost signout-btn">خروج</button>
     </nav>
   </div>
 </header>
@@ -201,7 +201,10 @@
         <h2>إعلاناتي</h2>
         <p class="muted" id="mineUser"></p>
       </div>
-      <button class="btn primary" data-nav="post">+ أضف إعلان</button>
+      <div class="head-actions">
+        <button class="btn primary" data-nav="post">+ أضف إعلان</button>
+        <button class="btn ghost signout-btn">خروج من الحساب</button>
+      </div>
     </div>
     <div class="segmented big" id="mineTabs">
       <button class="seg active" data-mine="posts">إعلاناتي</button>

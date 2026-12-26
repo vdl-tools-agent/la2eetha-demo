@@ -136,12 +136,27 @@ $('#resetBtn').addEventListener('click', () => {
   msg($('#loginMsg'), 'النسخة التجريبية مفيش فيها استرجاع كلمة سر — اعمل حساب جديد.', 'ok');
 });
 
-$('#signOutBtn').addEventListener('click', () => {
+function demoSignOut() {
   localStorage.removeItem(K.session);
   state.user = null;
   state.openItems = []; state.myItems = []; state.myClaims = []; state.claimsOnMine = [];
   show('auth');
+}
+document.addEventListener('click', (e) => {
+  if (e.target.closest('#signOutBtn, .signout-btn')) demoSignOut();
 });
+
+// على الموبايل مفيش شريط علوي، فبنضيف زرار خروج في صفحة «إعلاناتي»
+document.addEventListener('DOMContentLoaded', () => {});
+(function addMobileSignOut() {
+  const head = document.querySelector('#view-mine .page-head');
+  if (!head || head.querySelector('.signout-btn')) return;
+  const btn = document.createElement('button');
+  btn.className = 'btn ghost signout-btn';
+  btn.textContent = 'خروج من الحساب';
+  const actions = head.querySelector('.head-actions') || head;
+  actions.appendChild(btn);
+})();
 
 function startSession(user) {
   state.user = { uid: user.uid, name: user.name, email: user.email, emailVerified: false };
