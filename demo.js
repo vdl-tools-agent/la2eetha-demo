@@ -6,7 +6,7 @@ const CATEGORIES = [
   'كتب وملازم', 'لابتوب', 'شاحن / كابل', 'شنطة', 'مستندات', 'حاجة تانية'
 ];
 
-const CLOUDINARY = { cloud: 'iumv5prf', preset: 'la2eetha_unsigned' };
+const CLOUDINARY = { cloud: 'iumv5prf', preset: 'la2eetha_demo_unsigned' };
 const ALLOWED_DOMAINS = ['eng.dmu.edu.eg', 'dmu.edu.eg'];
 const ALLOWED_HINT = 'name@eng.dmu.edu.eg';
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
@@ -289,7 +289,7 @@ async function uploadPhoto(file) {
   const fd = new FormData();
   fd.append('file', blob, 'item.jpg');
   fd.append('upload_preset', CLOUDINARY.preset);
-  fd.append('folder', 'u/demo-' + state.user.uid);
+  fd.append('folder', 'demo/u/' + state.user.uid);
   fd.append('tags', 'uid_demo-' + state.user.uid + ',la2eetha,demo');
   const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY.cloud}/image/upload`, { method: 'POST', body: fd });
   if (!res.ok) {
